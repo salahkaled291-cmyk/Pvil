@@ -147,6 +147,45 @@ html[dir=rtl] .box{transform:translateX(-100%)}
 .sw{display:flex;gap:10px;margin:12px 0 4px;flex-wrap:wrap}
 .sw button{width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.35);padding:0;cursor:pointer;background:var(--c);transition:box-shadow .15s}
 .sw button.on{box-shadow:0 0 0 2px #000,0 0 0 4px #fff}
+.rail{align-items:stretch}
+.pc{display:flex;flex-direction:column}
+.pc .price{margin-top:auto!important;min-height:50px;justify-content:flex-end}
+.pc .sz{margin-top:0}
+#vw{position:fixed;inset:0;z-index:7;background:#000;color:#fff;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;display:none}
+#vw.on{display:block;animation:vin .3s cubic-bezier(.22,.9,.3,1)}
+#vw.on.off{animation:vout .2s ease forwards;pointer-events:none}
+@keyframes vin{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes vout{from{opacity:1;transform:none}to{opacity:0;transform:translateY(20px)}}
+@keyframes vfade{from{opacity:0}to{opacity:1}}
+#vw.vfd .vg,#vw.vfd .vi,#vw.vfd .vr{animation:vfade .22s ease}
+#vw .vx{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);inset-inline-end:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(40,40,40,.85);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+#vw .vg{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+#vw .vg::-webkit-scrollbar{display:none}
+#vw .vs{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center}
+#vw .vs img{width:100%;height:auto;max-height:80vh;object-fit:contain;display:block}
+#vw .vs.pl{aspect-ratio:4/5;font-size:110px}
+#vw .vc{display:flex;align-items:center;justify-content:center;gap:34px;color:#bbb;font-size:15px;letter-spacing:1px;margin:10px 0 0}
+#vw .vb{background:none;border:0;color:#fff;padding:10px 14px;cursor:pointer;display:flex;align-items:center;-webkit-tap-highlight-color:transparent}
+#vw .vb:disabled{opacity:.28;cursor:default}
+#vw .vb svg{display:block}
+#vw .vi{padding:16px 18px calc(env(safe-area-inset-bottom,0px) + 40px);max-width:560px;margin:0 auto}
+#vw .vn{font-size:22px;font-weight:300;margin:6px 0 10px}
+#vw .vp .vo{display:block;color:#9a9aa3;font-size:15px;text-decoration:line-through}
+#vw .vp .vnow{font-size:22px;font-weight:700;display:flex;align-items:center;gap:10px;letter-spacing:.5px}
+#vw .vp .vof{background:#c62f3a;color:#fff;font-size:13px;font-weight:700;padding:3px 10px;border-radius:14px}
+#vw .sz{margin:14px 0}
+#vw .sz button{padding:6px 16px;font-size:15px;border-radius:8px}
+.vr{padding:8px 14px calc(env(safe-area-inset-bottom,0px) + 48px);max-width:640px;margin:0 auto;border-top:1px solid rgba(255,255,255,.12)}
+#vw .vh{font-size:18px;font-weight:300;margin:22px 4px 14px}
+#vw .vh b{font-weight:600}
+#vw .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+#vw .vrc{cursor:pointer;min-width:0;-webkit-tap-highlight-color:transparent}
+#vw .vrp{aspect-ratio:4/5;border-radius:4px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:56px;background:#1c1c1e}
+#vw .vrp img{width:100%;height:100%;object-fit:cover;display:block}
+#vw .vrn{font-size:15px;font-weight:300;margin:8px 0 3px}
+#vw .vrx{font-size:15px;font-weight:700;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:baseline}
+#vw .vrx s{color:#9a9aa3;font-weight:400;font-size:13px}
+#vw .vrx i{font-style:normal;color:#ff5a64;font-size:13px}
 </style>
 </head>
 <body>
@@ -273,7 +312,7 @@ P=[
 {n:'هودي مريح',c:'الشتوي',p:560,o:620,e:'🧶'},
 {n:'سويت شيرت بياقة',c:'الشتوي',p:640,e:'🧥'},
 {n:'بلوفر صوف',c:'الشتوي',p:720,e:'🧶'},
-{n:'جاكيت شتوي مبطن',c:'الشتوي',p:980,e:'🧥'},
+{n:'جاكيت شتوي مبطن',c:'الشتوي',p:1200,o:1500,e:'🧥',img:'puffer-jacket.jpg'},
 {n:'جاكيت جلد',c:'الجواكت',p:1450,e:'🧥'},
 {n:'جاكيت بومبر',c:'الجواكت',p:1100,o:1220,e:'🧥'},
 {n:'جاكيت جينز',c:'الجواكت',p:890,e:'🧥'},
@@ -320,7 +359,7 @@ var D0=[
 ['مصر','Egypt'],['طريقة الشحن','Shipping method'],['سعر التوصيل','Delivery fee'],['رجوع للمتجر','Back to store'],['كل الحقوق محفوظة','All rights reserved'],
 ['السابق','Previous'],['التالي','Next'],['ج.م','EGP'],
 ['آخر خطوة','Final step'],['اضغط الزرار الأخضر عشان طلبك يوصل للمتجر على واتساب، وبعدها هنكلمك نأكد معاك التوصيل.','Press the green button to send your order to the store on WhatsApp; we will then contact you to confirm delivery.'],['ابعت الطلب للمتجر على واتساب','Send order to the store on WhatsApp'],
-['الشتوي','Winter'],['الجواكت','Jackets'],['البناطيل','Pants'],['التيشرتات','T-Shirts'],
+['شوف كمان من','More from'],['الشتوي','Winter'],['الجواكت','Jackets'],['البناطيل','Pants'],['التيشرتات','T-Shirts'],
 ['هودي مريح','Comfy Hoodie'],['سويت شيرت بياقة','Collar Sweatshirt'],['بلوفر صوف','Wool Sweater'],['جاكيت شتوي مبطن','Padded Winter Jacket'],
 ['جاكيت جلد','Leather Jacket'],['جاكيت بومبر','Bomber Jacket'],['جاكيت جينز','Denim Jacket'],['جاكيت رياضي','Sports Jacket'],
 ['بنطلون جينز','Denim Jeans'],['بنطلون واسع رمادي','Gray Wide-Leg Pants'],['بنطلون واسع أسود','Black Wide-Leg Pants'],['بنطلون كارجو','Cargo Pants'],
@@ -453,6 +492,48 @@ document.querySelectorAll('.pc .ph').forEach(bindGal);
 CATS.forEach(function(c,k){var r=g('r-'+k);if(r){r.addEventListener('scroll',function(){cnt(k)});cnt(k)}})}
 function add(i){var x=P[i],cl=x.colors&&x.colors.length?' / '+x.colors[selc[i]||0].name:'';cart.push({n:x.n,p:x.p,s:(sel[i]||'M')+cl});upd();hap();fly(i,shakeIt)}
 draw();doTr();
+/* ===== عرض المنتج بالتكبير ===== */
+function imgsOf(x,j){var cl=x.colors&&x.colors[j];return cl&&cl.imgs&&cl.imgs.length?cl.imgs:(x.imgs&&x.imgs.length?x.imgs:(x.img?[x.img]:[]))}
+var vw=document.createElement('div');vw.id='vw';document.body.appendChild(vw);
+var VI=-1,vt=0,VL="<svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M15 5l-7 7 7 7'/></svg>",VR="<svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M9 5l7 7-7 7'/></svg>";
+function vwRelated(i){
+var c=P[i].c,l=[];P.forEach(function(x,k){if(k!=i&&x.c==c)l.push(k)});
+if(!l.length)return '';
+return "<div class='vr'><div class='vh'>شوف كمان من <b>"+esc(c)+"</b></div><div class='vgrid'>"+l.map(function(k){
+var x=P[k],a=imgsOf(x,0),cl=x.colors&&x.colors[0],bg=cl?" style='background:linear-gradient(180deg,"+cl.hex+","+cl.hex+"d9)'":'';
+var pic=a.length?"<img src='"+a[0]+"' alt='"+esc(x.n)+"' loading='lazy' decoding='async'>":x.e;
+return "<div class='vrc' onclick='vwOpen("+k+",0)'><div class='vrp'"+(a.length?'':bg)+">"+pic+"</div><div class='vrn'>"+esc(x.n)+"</div><div class='vrx'>"+(x.o?"<s>"+x.o+" ج.م</s>":'')+"<span>"+x.p+" ج.م</span>"+(x.o?"<i>-"+Math.round((1-x.p/x.o)*100)+"%</i>":'')+"</div></div>"}).join('')+"</div></div>"}
+function vwRender(i,start,keepScroll){
+var x=P[i],j=selc[i]||0,s=sel[i]||'M',arr=imgsOf(x,j),cl=x.colors&&x.colors[j],rtl=document.documentElement.dir=='rtl';
+var tint=cl?'background:linear-gradient(180deg,'+cl.hex+','+cl.hex+'d9)':'';
+var sl=arr.length?arr.map(function(u){return "<div class='vs'><img src='"+u+"' alt='"+esc(x.n)+"' decoding='async'></div>"}).join(''):[0,1,2].map(function(){return "<div class='vs pl' style='"+tint+"'><span>"+x.e+"</span></div>"}).join('');
+var n=arr.length||3;
+var sw=x.colors&&x.colors.length>1?"<div class='sw'>"+x.colors.map(function(c,m){return "<button class='"+(m==j?'on':'')+"' style='--c:"+c.hex+"' aria-label='"+c.name+"' onclick='vclr("+i+","+m+")'></button>"}).join('')+"</div>":'';
+var pr="<div class='vp'>"+(x.o?"<s class='vo'>"+x.o+" ج.م</s>":'')+"<div class='vnow'>"+x.p+" ج.م"+(x.o?" <span class='vof'>-"+Math.round((1-x.p/x.o)*100)+"%</span>":'')+"</div></div>";
+var sz="<div class='sz'>"+SZ.map(function(z){return "<button class='"+(z==s?'on':'')+"' onclick=\"vsz("+i+",'"+z+"')\">"+z+"</button>"}).join('')+"</div>";
+var keep=vw.scrollTop;
+mo.disconnect();
+vw.innerHTML="<button class='vx' onclick='vwClose()' aria-label='إغلاق'>✕</button><div class='vg' id='vg'>"+sl+"</div>"+(n>1?"<div class='vc'><button class='vb' id='vpv' onclick='vnav(-1)' aria-label='السابق'>"+(rtl?VR:VL)+"</button><span id='vct'>1/"+n+"</span><button class='vb' id='vnx' onclick='vnav(1)' aria-label='التالي'>"+(rtl?VL:VR)+"</button></div>":'')+"<div class='vi'>"+sw+"<div class='vn'>"+esc(x.n)+"</div>"+pr+sz+"<button class='add' onclick='vadd("+i+")'>أضف للسلة</button></div>"+vwRelated(i);
+tr(vw);mo.observe(document.body,{childList:true,subtree:true});
+var vg=g('vg');
+vg.scrollLeft=(rtl?-1:1)*(start||0)*vg.clientWidth;
+function upd(ix){var c=g('vct');if(!c)return;ix=Math.max(0,Math.min(n-1,ix));c.textContent=(ix+1)+'/'+n;g('vpv').disabled=ix<=0;g('vnx').disabled=ix>=n-1}
+upd(start||0);
+vg.addEventListener('scroll',function(){upd(Math.round(Math.abs(vg.scrollLeft)/(vg.clientWidth||1)))},{passive:true});
+vw.scrollTop=keepScroll?keep:0}
+function vwOpen(i,start){
+var was=VI>=0;VI=i;clearTimeout(vt);vw.classList.remove('off');
+if(!was){vw.classList.remove('vfd');vw.classList.add('on');document.body.style.overflow='hidden'}
+else{vw.classList.remove('vfd');void vw.offsetWidth;vw.classList.add('vfd')}
+vwRender(i,start)}
+function vwClose(){VI=-1;vw.classList.add('off');document.body.style.overflow='';clearTimeout(vt);vt=setTimeout(function(){vw.classList.remove('on','off','vfd')},200)}
+function vnav(d){var vg=g('vg');if(!vg)return;vg.scrollBy({left:(document.documentElement.dir=='rtl'?-1:1)*d*vg.clientWidth,behavior:'smooth'})}
+function vsz(i,z){setSz(i,z);var b=vw.querySelectorAll('.vi .sz button');for(var q=0;q<b.length;q++)b[q].classList.toggle('on',b[q].textContent==z)}
+function vclr(i,m){setClr(i,m);vwRender(i,0,true)}
+function vadd(i){add(i);vwClose()}
+document.addEventListener('click',function(e){var ph=e.target.closest&&e.target.closest('.pc .ph');if(!ph)return;var z=ph.closest('.pc').querySelector('.sz');if(!z)return;var i=parseInt(z.id.slice(2),10);if(isNaN(i))return;
+var gl=ph.querySelector('.gal'),idx=gl?Math.round(Math.abs(gl.scrollLeft)/(gl.clientWidth||1)):0;vwOpen(i,idx)});
+document.addEventListener('keydown',function(e){if(e.key=='Escape'&&VI>=0)vwClose()});
 </script>
 </body>
 </html>
